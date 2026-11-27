@@ -1,8 +1,87 @@
-import React from 'react';
-import { EVENT_TYPES, dateAt } from '../data/initialData';
+import React, { useState } from 'react';
+import { EVENT_TYPES, TODAY, dateAt, iso } from '../data/initialData';
 import { eventOn } from '../engine/forecast';
+import { summarizeForecast } from '../services/shelfBuddy';
 import { fmtD, n0, sum } from '../utils/format';
 import { DowChart, LineForecastChart } from '../components/ForecastCharts';
+import { Icon } from '../components/Icon';
+import { RichText } from '../components/RichText';
+
+function ForecastSummary({ product, products, events, rows }) {
+  const [scope, setScope] = useState('product');
+  // Cached per product/store and invalidated when events or stock data change.
+  const [cache, setCache] = useState({});
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const todayIso = iso(TODAY);
+  const upcomingEvents = events
+    .filter((e) => e.end >= todayIso)
+    .sort((a, b) => a.start.localeCompare(b.start))
+    .slice(0, 6);
+  const key = scope === 'store' ? 'store' : product.id;
+  const stamp = JSON.stringify([events.length, products.map((x) => [x.id, x.stock, x.onOrder])]);
+  const cached = cache[key]?.stamp === stamp ? cache[key] : null;
+
+  const generate = async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const text = await summarizeForecast({ scope, product, products, rows, upcomingEvents });
+      const time = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      setCache((c) => ({ ...c, [key]: { text, stamp, time } }));
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <section className="panel fc-summary" aria-labelledby="fcSumTitle">
+      <div className="panel-head">
+        <h2 id="fcSumTitle">
+          <Icon name="spark" size={19} sw={2} /> Forecast summary
+        </h2>
+        <span className="sub">Shelf Buddy turns the numbers into a short, plain-English briefing.</span>
+        <div className="end">
+          <div className="seg" role="group" aria-label="Summary scope">
+            <button type="button" aria-pressed={scope === 'product'} onClick={() => { setScope('product'); setError(''); }}>
+              {product.name}
+            </button>
+            <button type="button" aria-pressed={scope === 'store'} onClick={() => { setScope('store'); setError(''); }}>
+              Whole store
+            </button>
+          </div>
+          <button className="btn btn-go btn-sm" type="button" disabled={loading} onClick={generate}>
+            <Icon name="spark" size={16} sw={2} />
+            {loading ? 'Summarising…' : cached ? 'Regenerate' : 'Generate summary'}
+          </button>
+        </div>
+      </div>
+
+      {loading && !cached && <div className="fc-sum-loading" role="status">Reading the forecast…</div>}
+      {error && <div className="ai-err">{error}</div>}
+      {cached ? (
+        <>
+          <RichText className="ai-reply fc-sum-text" text={cached.text} />
+          <p className="note fc-sum-meta">
+            Generated at {cached.time} from the forecast shown on this page. AI summaries can make
+            mistakes; check the numbers below before ordering.
+          </p>
+        </>
+      ) : (
+        !loading && !error && (
+          <p className="note">
+            {scope === 'store'
+              ? `Get a quick briefing on all ${products.length} products: what's rising, what may run out and what to order.`
+              : `Get a quick briefing on ${product.name}: next week's demand, busy days, events and risks.`}
+          </p>
+        )
+      )}
+    </section>
+  );
+}
 
 export function ForecastView({ products, events, fcProd, onChangeFcProd }) {
   const p = products.find((x) => x.id === fcProd) || products[0];
@@ -78,6 +157,8 @@ export function ForecastView({ products, events, fcProd, onChangeFcProd }) {
           <LineForecastChart product={p} events={events} />
         </div>
       </section>
+
+      <ForecastSummary product={p} products={products} events={events} rows={rows} />
 
       <div className="two">
         <section className="panel">

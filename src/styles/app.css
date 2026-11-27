@@ -409,3 +409,13 @@ button.mc-day:hover{border-color:var(--lav-300);background:var(--lav-50)}
   .mc-day{padding:4px 5px}
   .mc-num{font-size:12px}
 }
+
+/* ---------- AI forecast summary (Demand forecast) ---------- */
+.fc-summary{border:1px solid var(--lav-200);background:linear-gradient(160deg,var(--lav-50),var(--panel) 70%)}
+.fc-summary h2{display:inline-flex;align-items:center;gap:8px}
+.fc-summary h2 svg{color:var(--lav-700)}
+.fc-sum-text{margin-top:0;font-size:14.5px;line-height:1.55;padding:14px 16px}
+.fc-sum-meta{margin:8px 2px 0;font-size:12.5px}
+.fc-sum-loading{background:#fff;border:1px dashed var(--lav-300);border-radius:var(--r-md);padding:14px 16px;color:var(--ink-2);font-size:14px;animation:fcPulse 1.4s ease-in-out infinite}
+@keyframes fcPulse{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.fc-sum-loading{animation:none}}
