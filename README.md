@@ -107,3 +107,16 @@ GEMINI_MODEL=gemini-3.8-flash
 - **Gemini** powers Shelf Buddy in **Sample storefront → Decision Centre**.
 - **OpenWeather** powers **Disaster preparedness → Check live weather alerts**. Use a city with its country code, such as `London,GB`, or latitude and longitude. Government alerts use One Call 3.0. If the key can access only the standard forecast, the UI displays conditions and offers the pasted-bulletin workflow. Using an alert copies evidence and still requires separately entering and confirming landfall.
 - The keys stay on the Vite server. The bundled predictor and staff-entered cyclone scenarios run without either service.
+
+## Weekly model training
+
+GitHub Actions checks the committed `FMCG_2022_2024.csv` every Monday at **07:00 IST** (01:30 UTC). To supply new data, commit a schema-compatible CSV at that path. The job skips if cleaning finds no observations newer than the published model cutoff. An unchanged dataset can be used to exercise the entire pipeline via **Actions → Weekly model training → Run workflow → force**.
+
+Candidates train on the chronological data split and are checked against the statistical baseline on the latest 56-day holdout. They must cover all eligible series and score at least 30 complete series-weeks. Passing runs build a matching browser bundle and upload it with the cleaned data, trained model, and test results as a GitHub Actions artifact. The workflow leaves the deployed model untouched. Review the candidate report and promote the extracted `stocksense_data/`, `xgboost_results/`, and `public/data/` together in a pull request. Keep the previous commit available for rollback.
+
+To run the same pipeline locally with a new file, use an output directory that does not already exist:
+
+```bash
+python -m pip install -r requirements.txt
+python scheduled_training.py --source FMCG_2022_2024.csv --out /tmp/restockly-weekly-candidate
+```
