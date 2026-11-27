@@ -61,6 +61,7 @@ export default function App() {
   const [stockSort, setStockSort] = useState('status');
   const [checkedIds, setCheckedIds] = useState(() => new Set());
   const [menuOpen, setMenuOpen] = useState(false);
+  const [dcExpanded, setDcExpanded] = useState(false);
 
   const [toastMsg, setToastMsg] = useState('');
   const toastTimerRef = useRef(null);
@@ -104,6 +105,7 @@ export default function App() {
   const handleNavigate = useCallback((nextView) => {
     setView(nextView);
     setMenuOpen(false);
+    setDcExpanded(false);
     window.scrollTo({ top: 0 });
   }, []);
 
@@ -559,7 +561,7 @@ export default function App() {
 
           <div id="view">
             {hasDC ? (
-              <div className="grid">
+              <div className={`grid${dcExpanded ? ' is-dc-expanded' : ''}`}>
                 {renderMainView()}
                 <DecisionCentre
                   product={selectedProduct}
@@ -568,6 +570,8 @@ export default function App() {
                   events={events}
                   offers={offers}
                   animKey={animKey}
+                  isExpanded={dcExpanded}
+                  onToggleExpand={() => setDcExpanded((prev) => !prev)}
                   onSelect={(id) => selectProduct(id)}
                   onDecide={handleDecide}
                   onUndo={handleUndo}
