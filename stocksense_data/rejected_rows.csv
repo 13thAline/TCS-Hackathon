@@ -1,0 +1,4 @@
+source_record,date,sku,brand,segment,category,channel,region,pack_type,price_unit,promotion_flag,delivery_days,stock_available,delivered_qty,units_sold,invalid_fields
+70490,2023-07-26,SN-028,SnBrand2,SnackBar-Seg1,SnackBar,Discount,PL-South,Single,2.91,0,5,-2,-3,-3,"stock_available,delivered_qty,units_sold"
+83502,2023-09-21,SN-010,SnBrand2,SnackBar-Seg2,SnackBar,Retail,PL-Central,Carton,8.6,1,4,-12,-11,-25,"stock_available,delivered_qty,units_sold"
+123634,2024-03-14,RE-007,ReBrand4,ReadyMeal-Seg1,ReadyMeal,Discount,PL-Central,Carton,2.38,0,4,-6,-7,-8,"stock_available,delivered_qty,units_sold"

@@ -1,0 +1,31 @@
+{
+  "source_rows": 190757,
+  "rejected_rows": 3,
+  "selected_rows": 190754,
+  "products": 30,
+  "series": 270,
+  "first_date": "2022-01-21",
+  "as_of_date": "2024-12-31",
+  "calendar_rows": 1166,
+  "future_calendar_days": 90,
+  "rows_with_reported_zero_stock": 3860,
+  "missing_series_days": 33703,
+  "stale_latest_snapshots": 44,
+  "test_start": "2024-11-06",
+  "test_end": "2024-12-31",
+  "backtest_windows_per_series": 8,
+  "backtest_rows": 2160,
+  "complete_sales_windows": 698,
+  "complete_in_stock_windows": 605,
+  "source": "Kaggle Beata Faron FMCG Daily Sales 2022\u20132024 (synthetic)",
+  "assumptions": [
+    "The inventory grain is SKU, region, and channel. Pack type is a daily attribute.",
+    "Reported stock is a snapshot proxy with unknown timing. Treat receipts as historical outcomes.",
+    "Zero reported stock flags potentially constrained sales. Lost demand is unknown.",
+    "Missing observations stay missing. Rolling features exclude the current date.",
+    "Demand averages and safety stock use prior observations with positive reported stock.",
+    "Lead time defaults to 3 days. Reorder levels assume a 95% service target and independent daily demand.",
+    "The calendar uses Polish public holidays. Future promotion plans are unknown.",
+    "Historical forecasts may use observations only through their forecast origin. Future realized promotions, sales, deliveries, and stock are outcomes."
+  ]
+}
