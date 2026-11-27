@@ -69,7 +69,7 @@ export function CyclonePanel({ bundle, active, busy, onChange }) {
     </div>
     {simulation && draft.source === 'simulation' && <div className="advisor-notice">
       <p><strong>Synthetic weather demo</strong> · These invented conditions are shown for the next seven days.
-        StAnD replays them by day position against the historical inventory window.</p>
+        ReStockly replays them by day position against the historical inventory window.</p>
       <div className="tbl-wrap"><table>
         <thead><tr><th className="l">Synthetic date</th><th className="l">Condition</th><th>Gusts (km/h)</th><th>Rain (mm)</th><th>Replay date</th></tr></thead>
         <tbody>{simulation.map((day) => <tr key={day.date}><td className="l">{day.date}</td>

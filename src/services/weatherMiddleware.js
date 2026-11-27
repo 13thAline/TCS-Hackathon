@@ -70,5 +70,5 @@ export function weatherAlertsApi(env) {
     }
   };
   const install = (server) => { server.middlewares.use(handler); };
-  return { name: 'stand-weather-alerts-api', configureServer: install, configurePreviewServer: install };
+  return { name: 'restockly-weather-alerts-api', configureServer: install, configurePreviewServer: install };
 }

@@ -1,24 +1,41 @@
 import React from 'react';
 import { Icon } from './Icon';
 
-const NAV_ITEMS = [
-  { id: 'advisor', label: 'StAnD advisor', icon: 'chart' },
-  { id: 'disaster', label: 'Disaster preparedness', icon: 'alert' },
-  { id: 'overview', label: 'Sample storefront', icon: 'grid' },
-  { id: 'stock', label: 'My stock', icon: 'box' },
-  { id: 'order', label: 'What to order', icon: 'cart', countKey: 'pending' },
-  { id: 'risk', label: 'Run-out risk', icon: 'alert' },
-  { id: 'offers', label: 'Offers & margins', icon: 'tag', countKey: 'offers' },
-  { id: 'market', label: 'New products', icon: 'storePlus' },
-  { id: 'forecast', label: 'Demand forecast', icon: 'chart' },
-  { id: 'calendar', label: 'Calendar', icon: 'cal' },
-  { id: 'history', label: 'Decisions & history', icon: 'shield' },
-  { sep: true },
-  { id: 'settings', label: 'Settings', icon: 'gear' },
+const NAV_GROUPS = [
+  {
+    title: 'Storefront',
+    items: [
+      { id: 'overview', label: 'Overview', icon: 'grid' },
+      { id: 'stock', label: 'My stock', icon: 'box' },
+      { id: 'order', label: 'What to order', icon: 'cart', countKey: 'pending' },
+      { id: 'risk', label: 'Run-out risk', icon: 'alert' },
+    ],
+  },
+  {
+    title: 'Merchandising',
+    items: [
+      { id: 'offers', label: 'Offers & margins', icon: 'tag', countKey: 'offers' },
+      { id: 'market', label: 'New products', icon: 'storePlus' },
+    ],
+  },
+  {
+    title: 'Planning & AI',
+    items: [
+      { id: 'advisor', label: 'ReStockly advisor', icon: 'spark' },
+      { id: 'disaster', label: 'Disaster preparedness', icon: 'cloudAlert' },
+      { id: 'forecast', label: 'Demand forecast', icon: 'chart' },
+      { id: 'calendar', label: 'Calendar', icon: 'cal' },
+      { id: 'history', label: 'Decisions & history', icon: 'shield' },
+    ],
+  },
+  {
+    sep: true,
+    items: [{ id: 'settings', label: 'Settings', icon: 'gear' }],
+  },
 ];
 
 export function Sidebar({ view, pendingCount, offerCount, isOpen, onNavigate, onClose }) {
-  const counts = (view === 'advisor' || view === 'disaster') ? {} : { pending: pendingCount, offers: offerCount };
+  const counts = { pending: pendingCount, offers: offerCount };
 
   return (
     <>
@@ -35,28 +52,36 @@ export function Sidebar({ view, pendingCount, offerCount, isOpen, onNavigate, on
             <rect x="24" y="22" width="10" height="8" rx="1.5" fill="#F1F7E8" />
           </svg>
           <div>
-            <b>StAnD</b>
-            <span>Stock Analysis Dashboard</span>
+            <b>ReStockly</b>
+            <span>Smart stock assistant</span>
           </div>
         </div>
 
         <nav className="nav" id="nav">
-          {NAV_ITEMS.map((item, idx) => {
-            if (item.sep) return <hr key={`sep-${idx}`} />;
-            const badgeVal = item.countKey ? counts[item.countKey] : 0;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                aria-current={view === item.id ? 'page' : undefined}
-                onClick={() => onNavigate(item.id)}
-              >
-                <Icon name={item.icon} />
-                {item.label}
-                {badgeVal > 0 && <span className="count">{badgeVal}</span>}
-              </button>
-            );
-          })}
+          {NAV_GROUPS.map((group, idx) => (
+            <React.Fragment key={group.title || `group-${idx}`}>
+              {group.sep ? (
+                <hr />
+              ) : (
+                <div className="nav-group">{group.title}</div>
+              )}
+              {group.items.map((item) => {
+                const badgeVal = item.countKey ? counts[item.countKey] : 0;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-current={view === item.id ? 'page' : undefined}
+                    onClick={() => onNavigate(item.id)}
+                  >
+                    <Icon name={item.icon} />
+                    {item.label}
+                    {badgeVal > 0 && <span className="count">{badgeVal}</span>}
+                  </button>
+                );
+              })}
+            </React.Fragment>
+          ))}
         </nav>
 
         <div className="side-foot">
@@ -115,7 +140,7 @@ export function Sidebar({ view, pendingCount, offerCount, isOpen, onNavigate, on
               <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" />
               <path d="M12 5v13" />
             </svg>
-            <b>Review stock recommendations</b>
+            <b>ReStockly suggests. You decide.</b>
           </div>
         </div>
       </aside>

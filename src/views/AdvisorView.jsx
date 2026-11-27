@@ -27,7 +27,7 @@ function downloadAudit(audit) {
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'stand-audit.csv';
+  link.download = 'restockly-audit.csv';
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -256,7 +256,7 @@ export function AdvisorView({ showDisaster, onOpenDisaster }) {
 
   return <div className="advisor-page">
     <section className="panel advisor-panel advisor-header">
-      <div><h1>StAnD advisor</h1><p>Inventory as of {bundle.origin} · {ranked.length} SKU–region–channel combinations</p></div>
+      <div><h1>ReStockly advisor</h1><p>Inventory as of {bundle.origin} · {ranked.length} SKU–region–channel combinations</p></div>
       <div className="advisor-header-actions">
         <span role="status"><strong>{urgentCount}</strong> urgent stock alerts</span>
         <button type="button" className="btn btn-go" onClick={onOpenDisaster}>Open disaster preparedness</button>
