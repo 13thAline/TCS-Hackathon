@@ -1,0 +1,50 @@
+name: Weekly model training
+
+on:
+  schedule:
+    - cron: '30 1 * * 1'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Train and package a dry run even if the CSV cutoff is unchanged
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-model-training
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Validate data and train candidate
+        env:
+          FORCE_TRAINING: ${{ inputs.force }}
+        run: |
+          if [ "$FORCE_TRAINING" = "true" ]; then
+            python scheduled_training.py --out weekly-candidate --force
+          else
+            python scheduled_training.py --out weekly-candidate
+          fi
+          cat weekly-candidate/weekly-training.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: restockly-weekly-training
+          path: |
+            weekly-candidate/weekly-training.json
+            weekly-candidate/stocksense_data
+            weekly-candidate/xgboost_results
+            weekly-candidate/public/data
+          if-no-files-found: error
+          retention-days: 14
