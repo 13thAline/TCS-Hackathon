@@ -2,7 +2,9 @@ import React from 'react';
 import { Icon } from './Icon';
 
 const NAV_ITEMS = [
-  { id: 'overview', label: 'Overview', icon: 'grid' },
+  { id: 'advisor', label: 'StAnD advisor', icon: 'chart' },
+  { id: 'disaster', label: 'Disaster preparedness', icon: 'alert' },
+  { id: 'overview', label: 'Sample storefront', icon: 'grid' },
   { id: 'stock', label: 'My stock', icon: 'box' },
   { id: 'order', label: 'What to order', icon: 'cart', countKey: 'pending' },
   { id: 'risk', label: 'Run-out risk', icon: 'alert' },
@@ -16,7 +18,7 @@ const NAV_ITEMS = [
 ];
 
 export function Sidebar({ view, pendingCount, offerCount, isOpen, onNavigate, onClose }) {
-  const counts = { pending: pendingCount, offers: offerCount };
+  const counts = (view === 'advisor' || view === 'disaster') ? {} : { pending: pendingCount, offers: offerCount };
 
   return (
     <>
@@ -33,8 +35,8 @@ export function Sidebar({ view, pendingCount, offerCount, isOpen, onNavigate, on
             <rect x="24" y="22" width="10" height="8" rx="1.5" fill="#F1F7E8" />
           </svg>
           <div>
-            <b>ShelfSense</b>
-            <span>Smart stock assistant</span>
+            <b>StAnD</b>
+            <span>Stock Analysis Dashboard</span>
           </div>
         </div>
 
@@ -113,7 +115,7 @@ export function Sidebar({ view, pendingCount, offerCount, isOpen, onNavigate, on
               <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" />
               <path d="M12 5v13" />
             </svg>
-            <b>ShelfSense suggests. You decide.</b>
+            <b>Review stock recommendations</b>
           </div>
         </div>
       </aside>

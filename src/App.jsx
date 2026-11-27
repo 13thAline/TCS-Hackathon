@@ -16,6 +16,7 @@ import { DecisionCentre } from './components/DecisionCentre';
 import { Sidebar } from './components/Sidebar';
 import { Toast } from './components/Toast';
 import { TopBar } from './components/TopBar';
+import { AdvisorView } from './views/AdvisorView';
 import { CalendarView } from './views/CalendarView';
 import { ForecastView } from './views/ForecastView';
 import { HistoryView } from './views/HistoryView';
@@ -45,7 +46,7 @@ export default function App() {
   const [decisions, setDecisions] = useState([]);
   const [offers, setOffers] = useState({});
 
-  const [view, setView] = useState('overview');
+  const [view, setView] = useState(() => window.location.hash === '#disaster-preparedness' ? 'disaster' : 'advisor');
   const [selectedId, setSelectedId] = useState(() => {
     const initial = createInitialProducts();
     const pend = initial.filter((p) => p.r.qty > 0).sort(sortByRisk);
@@ -106,7 +107,13 @@ export default function App() {
     setView(nextView);
     setMenuOpen(false);
     setDcExpanded(false);
-    window.scrollTo({ top: 0 });
+    if (nextView === 'disaster' || window.location.hash === '#disaster-preparedness') {
+      const url = new URL(window.location.href);
+      url.hash = nextView === 'disaster' ? 'disaster-preparedness' : '';
+      window.history.replaceState(null, '', url);
+    }
+    if (nextView !== 'disaster') window.scrollTo({ top: 0 });
+    else document.getElementById('disaster-preparedness')?.scrollIntoView();
   }, []);
 
   const handleOpenOffer = useCallback(
@@ -490,6 +497,9 @@ export default function App() {
             onNavigateToStock={handleNavigateToStock}
           />
         );
+      case 'advisor':
+      case 'disaster':
+        return <AdvisorView showDisaster={view === 'disaster'} onOpenDisaster={() => handleNavigate('disaster')} />;
       case 'forecast':
         return (
           <ForecastView
@@ -552,12 +562,16 @@ export default function App() {
         />
 
         <div className="main">
-          <TopBar
+          {(view === 'advisor' || view === 'disaster') ? (
+            <header className="top advisor-nav">
+              <button className="menu-btn" type="button" aria-label="Open menu" onClick={() => setMenuOpen(true)}>☰</button>
+            </header>
+          ) : <TopBar
             products={products}
             pendingCount={pending.length}
             onPickProduct={handlePickFromTableOrSearch}
             onOpenMenu={() => setMenuOpen(true)}
-          />
+          />}
 
           <div id="view">
             {hasDC ? (

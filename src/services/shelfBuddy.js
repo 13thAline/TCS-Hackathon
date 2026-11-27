@@ -7,7 +7,7 @@ export async function askShelfBuddy({ product, reasons, activeOffer, question })
   const marginPct = Math.round(((sellPrice - product.cost) / sellPrice) * 100);
 
   const system = [
-    'You are Shelf Buddy, an assistant inside a neighbourhood grocery store Decision Centre.',
+    'You are Shelf Buddy, the StAnD assistant inside a neighbourhood grocery store Decision Centre.',
     'Give practical, concise advice (3-5 short sentences or bullet points) for the store owner Sunita.',
     'Always refer to the exact numbers below and remind clearly when a product has shelf-life or excess-stock risk.',
     'Never mention which AI model or company powers you.',

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare three StockSense CSVs from the original Kaggle FMCG CSV.
+"""Prepare three StAnD CSVs from the original Kaggle FMCG CSV.
 Usage: python enrich_fmcg.py FMCG_2022_2024.csv --out stocksense_data
 Requires pandas and numpy. No internet needed after downloading the source.
 """
