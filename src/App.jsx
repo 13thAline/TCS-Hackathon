@@ -46,7 +46,7 @@ export default function App() {
   const [decisions, setDecisions] = useState([]);
   const [offers, setOffers] = useState({});
 
-  const [view, setView] = useState(() => window.location.hash === '#disaster-preparedness' ? 'disaster' : 'advisor');
+  const [view, setView] = useState(() => window.location.hash === '#disaster-preparedness' ? 'disaster' : 'overview');
   const [selectedId, setSelectedId] = useState(() => {
     const initial = createInitialProducts();
     const pend = initial.filter((p) => p.r.qty > 0).sort(sortByRisk);

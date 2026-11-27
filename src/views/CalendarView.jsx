@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { EVENT_TYPES, TODAY, dateAt, iso } from '../data/initialData';
 import { fmtD } from '../utils/format';
+import { MonthCalendar } from '../components/MonthCalendar';
 
 export function CalendarView({ events, products, onAddEvent, onDeleteEvent }) {
   const [name, setName] = useState('');
@@ -81,6 +82,8 @@ export function CalendarView({ events, products, onAddEvent, onDeleteEvent }) {
 
   return (
     <div className="col">
+      <MonthCalendar events={events} products={products} />
+
       <section className="panel">
         <div className="panel-head">
           <h2>Add an event</h2>

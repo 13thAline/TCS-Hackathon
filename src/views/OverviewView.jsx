@@ -3,6 +3,7 @@ import { sortByRisk } from '../utils/format';
 import { ActionTable } from '../components/ActionTable';
 import { EventStrip } from '../components/EventStrip';
 import { KpiRow } from '../components/KpiRow';
+import { MonthCalendar } from '../components/MonthCalendar';
 import { RunwayList } from '../components/RunwayList';
 import { SalesBarChart } from '../components/SalesBarChart';
 
@@ -91,6 +92,13 @@ export function OverviewView({
         </div>
         <EventStrip events={events} products={products} />
       </section>
+
+      <MonthCalendar
+        compact
+        events={events}
+        products={products}
+        onOpen={() => onNavigate('calendar')}
+      />
     </div>
   );
 }
